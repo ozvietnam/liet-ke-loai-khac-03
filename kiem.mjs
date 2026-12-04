@@ -6,7 +6,7 @@ for (const f of ["bieu", "chuong", "phan", "nhom", "sen"]) for (const c of doc(`
 const tatCa = doc("muc.jsonl");
 const phans = process.argv[2] ? [Number(process.argv[2])] : [1, 2, 3];
 const loi = []; let tongMuc = 0, tongDa = 0;
-const dong = (m) => (String(m || "").match(/^gemini-4-([a-z]+)-(high|max|xhigh)/) || [])[1];
+const dong = (m) => { const x = String(m || "").match(/^(?:gemini-4-([a-z]+)-(?:high|max|xhigh)|(claude)-[a-z0-9-]+)$/) || []; return x[1] || x[2]; };
 const kiemCanCu = (o, ds) => {
   if (!Array.isArray(ds) || !ds.length) { loi.push(`${o}: thiếu canCu`); return; }
   for (const c of ds) {
